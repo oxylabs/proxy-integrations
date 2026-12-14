@@ -15,7 +15,7 @@ you can install it by using `pip` command:
 pip install aiohttp
 ```
 
-You can get Residential Proxies here: https://oxy.yt/arWH
+You can get Residential Proxies here: https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=proxy-integrations&groupid=877
 
 ## Proxy Authentication
 
