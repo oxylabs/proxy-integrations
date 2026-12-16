@@ -107,6 +107,21 @@ Use a sticky session entry node rather than the rotating one. Session control is
 product; see the [Residential Proxies session control
 page](https://developers.oxylabs.io/products/proxies/residential-proxies/session-control?utm_source=github&utm_medium=referral&utm_content=proxy-integrations&groupid=877).
 
+### What happens if that IP goes offline?
+
+A standard sticky session continues on any available address. Residential Proxies also support lookalike
+sessions (`sessid_similar_ip`), which pick a replacement matched on city, ISP and device platform instead,
+so multi-step flows that expect a consistent connection are not disrupted by an unrelated IP. Swap it
+in wherever a guide uses `sessid`:
+
+```bash
+curl -x pr.oxylabs.io:7777 \
+  -U "customer-USERNAME-cc-US-city-los_angeles-sessid_similar_ip-abc123-sesstime-30:PASSWORD" \
+  https://ip.oxylabs.io/location
+```
+
+The session control page above documents the parameter in full.
+
 ### Can I set the country a request comes from?
 
 Yes, through the proxy username or a country-specific entry node. The
