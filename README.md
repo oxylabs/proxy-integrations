@@ -128,6 +128,19 @@ Yes, through the proxy username or a country-specific entry node. The
 [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=proxy-integrations&groupid=877)
 lists the parameters and the available entry nodes.
 
+Residential and Mobile Proxies also accept several countries at once: list up to 20 ISO 3166-1 alpha-2
+codes in `cc` and one rotating request set covers all of them, with IPs spread in proportion to the pool
+available in each country. Swap it in wherever a guide sets a single country:
+
+```bash
+curl -x pr.oxylabs.io:7777 \
+  -U "customer-USERNAME-cc-DE,FR,GB,US,LT:PASSWORD" \
+  https://ip.oxylabs.io/location
+```
+
+City, state, continent, ZIP, ASN and coordinate targeting do not apply alongside a country list. The mobile
+equivalent is documented on the [Mobile Proxies country page](https://developers.oxylabs.io/products/proxies/mobile-proxies/location-settings/country?utm_source=github&utm_medium=referral&utm_content=proxy-integrations&groupid=877).
+
 ### Where do I find my proxy credentials?
 
 In the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=proxy-integrations&groupid=877), under the product you have access to. They are the same
